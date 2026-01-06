@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="sidebar">
+    <van-sidebar active-key="{{ activeKey }}" bind:change="onChange">
+      <van-sidebar-item title="时令鲜果" />
+      <van-sidebar-item title="热带水果" />
+      <van-sidebar-item title="进口水果" />
+      <van-sidebar-item title="礼盒专区" />
+    </van-sidebar>
+  </view>
+  
+  <view class="content">
+    <view class="category-title">时令鲜果</view>
+    <van-card
+      wx:for="{{ [1, 2, 3, 4, 5] }}"
+      wx:key="index"
+      price="15.00"
+      title="四川不知火丑橘"
+      thumb="https://img.yzcdn.cn/vant/ipad.jpeg"
+    />
+  </view>
+</view>

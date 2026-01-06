@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/goods/detail/detail",
+    "pages/user/user",
+    "pages/seller/dashboard/dashboard",
+    "pages/cart/cart",
+    "pages/address/list/list",
+    "pages/address/edit/edit",
+    "pages/order/list/list",
+    "pages/order/detail/detail",
+    "pages/category/category",
+    "pages/seller/orders/orders",
+    "pages/seller/product-add/product-add",
+    "pages/seller/product-edit/content/content"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "果农直通车",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "useExtendedLib": {
+    "weui": true
+  }
+}

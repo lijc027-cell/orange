@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品详情</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    /* detail.wxss */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .back-btn {
+      font-size: 16px;
+      color: #333;
+      margin-right: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    .page-title {
+      font-size: 16px;
+      font-weight: bold;
+      flex: 1;
+      text-align: center;
+      margin-right: 28px; /* 平衡返回按钮宽度 */
+    }
+
+    .user-entry {
+      position: absolute;
+      top: 60px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      z-index: 99;
+      padding: 2px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .user-entry img { width: 100%; height: 100%; border-radius: 50%; }
+
+    .edit-entry {
+      position: absolute;
+      top: 100px;
+      right: 16px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 16px;
+      padding: 4px 10px;
+      color: #fff;
+      font-size: 12px;
+      z-index: 99;
+      cursor: pointer;
+    }
+
+    .goods-hero {
+      width: 100%;
+      height: 375px;
+      background: #fff;
+    }
+    .goods-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .goods-info {
+      background: #fff;
+      padding: 16px;
+      margin-bottom: 12px;
+      border-radius: 0 0 12px 12px;
+    }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .price-main { color: #ee0a24; font-weight: bold; }
+    .symbol { font-size: 14px; }
+    .amount { font-size: 24px; }
+    .unit { font-size: 12px; color: #999; font-weight: normal; }
+    .sales { font-size: 12px; color: #999; }
+    .title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .title { font-size: 18px; font-weight: bold; color: #333; }
+    .tags-row { display: flex; gap: 12px; border-top: 1px solid #f5f5f5; padding-top: 12px; }
+    .tag-item { font-size: 12px; color: #666; display: flex; align-items: center; gap: 4px; }
+
+    .story-board {
+      background: #fff;
+      padding: 16px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+    }
+    .section-title { font-size: 16px; font-weight: bold; margin-bottom: 16px; text-align: center; }
+    .story-section { margin-bottom: 24px; }
+    .story-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 12px;
+    }
+    .story-title::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 4px;
+      background: #FFA500;
+      border-radius: 2px;
+    }
+    .story-text {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .story-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    
+    .sku-popup {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 16px;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+      z-index: 200;
+    }
+    .sku-popup.show { display: block; }
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 150;
+    }
+    .overlay.show { display: block; }
+    
+    .bottom-action {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+    .icon-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 10px;
+      color: #666;
+      margin-right: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="history.back()">
+        <span style="font-size: 20px; margin-right: 4px;">‹</span> 返回
+      </div>
+      <div class="page-title">商品详情</div>
+    </div>
+
+    <!-- 悬浮入口 -->
+    <div class="user-entry" onclick="window.location.href='user.html'">
+      <img src="https://img.yzcdn.cn/vant/cat.jpeg">
+    </div>
+    
+    <div class="edit-entry" onclick="window.location.href='product-edit.html'">
+      ✎ 编辑
+    </div>
+
+    <!-- 1. 商品主图 -->
+    <div class="goods-hero">
+      <img src="https://img.yzcdn.cn/vant/apple-1.jpg">
+    </div>
+
+    <!-- 2. 商品基础信息 -->
+    <div class="goods-info">
+      <div class="price-row">
+        <div class="price-main">
+          <span class="symbol">¥</span>
+          <span class="amount">58.00</span>
+          <span class="unit">/ 箱 (10斤)</span>
+        </div>
+        <div class="sales">已售 1000+</div>
+      </div>
+      <div class="title-row">
+        <span class="title">烟台红富士苹果</span>
+        <span class="van-tag">产地认证</span>
+      </div>
+      <div class="tags-row">
+        <div class="tag-item">✓ 坏果包赔</div>
+        <div class="tag-item">✓ 现摘现发</div>
+        <div class="tag-item">✓ 顺丰包邮</div>
+      </div>
+    </div>
+
+    <!-- 3. 规格选择 -->
+    <div class="card" style="margin: 0 16px 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="toggleSku()">
+      <div>
+        <div style="font-weight: bold; font-size: 14px;">选择规格</div>
+        <div style="font-size: 12px; color: #999; margin-top: 4px;">5斤家庭装 / 10斤量贩装</div>
+      </div>
+      <span style="color: #999;">></span>
+    </div>
+
+    <!-- 4. 故事板 (详情描述) -->
+    <div class="story-board" style="margin: 0 16px 80px;">
+      <div class="section-title">商品详情</div>
+      <div class="story-section">
+        <div class="story-title">源自北纬37°的馈赠</div>
+        <div class="story-text">
+          我们的果园位于烟台栖霞，这里四季分明，光照充足。每一颗苹果都经过200天的生长，吸饱了阳光的味道。
+        </div>
+        <img src="https://img.yzcdn.cn/vant/apple-1.jpg" class="story-img">
+      </div>
+      
+      <div class="story-section">
+        <div class="story-title">坚持不打蜡，带皮也能吃</div>
+        <div class="story-text">
+          坚持物理防虫，人工除草。采摘后不打蜡，只需清水冲洗，即可享受清脆香甜的口感。
+        </div>
+        <img src="https://img.yzcdn.cn/vant/apple-2.jpg" class="story-img">
+      </div>
+    </div>
+
+    <!-- 底部栏 -->
+    <div class="bottom-action">
+      <div class="icon-btn" onclick="alert('客服')">
+        <span>💬</span>
+        <span>客服</span>
+      </div>
+      <div class="icon-btn" onclick="window.location.href='cart.html'">
+        <span>🛒</span>
+        <span>购物车</span>
+      </div>
+      <div style="flex: 1; display: flex; gap: 8px;">
+        <button class="van-button" style="background: #FFB74D;" onclick="toggleSku()">加入购物车</button>
+        <button class="van-button" onclick="toggleSku()">立即购买</button>
+      </div>
+    </div>
+
+    <!-- SKU 弹窗 -->
+    <div class="overlay" id="overlay" onclick="toggleSku()"></div>
+    <div class="sku-popup" id="skuPopup">
+      <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+        <img src="https://img.yzcdn.cn/vant/apple-1.jpg" style="width: 80px; height: 80px; border-radius: 4px;">
+        <div style="display: flex; flex-direction: column; justify-content: flex-end;">
+          <div style="color: #FFA500; font-size: 20px; font-weight: bold;">¥58.00</div>
+          <div style="font-size: 12px; color: #999;">库存: 50件</div>
+          <div style="font-size: 12px; color: #333;">已选: 10斤量贩装</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <div style="font-weight: bold; margin-bottom: 12px;">规格</div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <span class="van-tag" style="padding: 6px 12px; background: #FFF5E6; border: 1px solid #FFA500;">10斤量贩装</span>
+          <span class="van-tag" style="padding: 6px 12px; background: #f5f5f5; border: 1px solid transparent; color: #333;">5斤家庭装</span>
+        </div>
+      </div>
+
+      <button class="van-button" onclick="toggleSku()">确定</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleSku() {
+      document.getElementById('overlay').classList.toggle('show');
+      document.getElementById('skuPopup').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

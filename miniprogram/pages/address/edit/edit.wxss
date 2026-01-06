@@ -1,0 +1,23 @@
+/* pages/address/edit/edit.wxss */
+page {
+  padding: 32rpx;
+}
+
+.form-card {
+  padding: 0 !important;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.bottom-action {
+  margin-top: 64rpx;
+}
+
+.tags-container {
+  display: flex;
+  gap: 16rpx;
+}
+
+.tag-item {
+  padding: 8rpx 24rpx !important;
+}

@@ -1,0 +1,56 @@
+<!--pages/seller/product-edit/content/content.wxml-->
+<view class="container">
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="#FFA500">
+    <van-tab title="内容编辑" name="editor"></van-tab>
+    <van-tab title="历史版本" name="history"></van-tab>
+  </van-tabs>
+
+  <block wx:if="{{ activeTab === 'editor' }}">
+    <!-- 工具栏 -->
+    <view class="toolbar" catchtouchend="format">
+      <view class="iconfont icon-bold" data-name="bold">B</view>
+      <view class="iconfont icon-italic" data-name="italic">I</view>
+      <view class="iconfont icon-underline" data-name="underline">U</view>
+      <view class="iconfont icon-align-left" data-name="align" data-value="left">左</view>
+      <view class="iconfont icon-align-center" data-name="align" data-value="center">中</view>
+      <view class="iconfont icon-image" bindtap="insertImage">图</view>
+    </view>
+
+    <!-- 编辑器 -->
+    <editor 
+      id="editor" 
+      class="ql-container" 
+      placeholder="请输入商品故事、种植过程等详情..." 
+      bindinput="onEditorInput"
+      bindready="onEditorReady"
+    >
+    </editor>
+
+    <!-- 状态栏 -->
+    <view class="status-bar">
+      <text class="word-count">字数：{{ wordCount }}</text>
+      <text class="save-status">{{ saveStatus }}</text>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="footer-action">
+      <van-button block round color="#FFA500" bind:click="submitAudit">提交审核</van-button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- 版本历史 -->
+    <view class="history-list">
+      <block wx:for="{{ historyList }}" wx:key="id">
+        <van-cell 
+          title="版本 {{ item.version }}" 
+          label="{{ item.time }} 由 {{ item.user }} 修改" 
+          value="{{ item.status }}" 
+          is-link
+        />
+      </block>
+    </view>
+  </block>
+
+  <van-toast id="van-toast" />
+</view>

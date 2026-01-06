@@ -1,0 +1,128 @@
+<!--pages/seller/product-add/product-add.wxml-->
+<view class="container">
+  <!-- 顶部提示 -->
+  <view class="tips">
+    <van-icon name="info-o" color="#FFA500" />
+    <text>完善信息有助于提高销量，带*为必填项</text>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="section-title">基本信息</view>
+  <view class="card form-card">
+    <van-cell-group border="{{ false }}">
+      <van-field
+        value="{{ title }}"
+        label="商品标题 *"
+        placeholder="请输入商品标题（最多50字）"
+        maxlength="50"
+        bind:change="onFieldChange"
+        data-field="title"
+        required
+      />
+      <van-cell 
+        title="商品分类 *" 
+        value="{{ categoryText || '请选择' }}" 
+        is-link 
+        bind:click="showCategoryPopup" 
+        required
+      />
+    </van-cell-group>
+  </view>
+
+  <!-- 图片上传 -->
+  <view class="section-title">商品图片 * (首张为封面)</view>
+  <view class="card upload-card">
+    <van-uploader 
+      file-list="{{ fileList }}" 
+      bind:after-read="afterRead"
+      bind:delete="deleteImg"
+      max-count="9"
+      multiple
+    />
+  </view>
+
+  <!-- 规格与库存 (SKU) -->
+  <view class="section-title">规格与库存</view>
+  <view class="card sku-card">
+    <view class="sku-list">
+      <block wx:for="{{ skuList }}" wx:key="index">
+        <view class="sku-item">
+          <view class="sku-header">
+            <text>规格 {{index + 1}}</text>
+            <van-icon name="delete" color="#ee0a24" bindtap="removeSku" data-index="{{index}}" wx:if="{{skuList.length > 1}}" />
+          </view>
+          <van-cell-group border="{{ false }}">
+            <van-field
+              value="{{ item.name }}"
+              label="规格名称"
+              placeholder="如：5斤家庭装"
+              bind:change="onSkuChange"
+              data-index="{{index}}"
+              data-field="name"
+            />
+            <van-field
+              value="{{ item.price }}"
+              label="价格(元)"
+              type="digit"
+              placeholder="0.00"
+              bind:change="onSkuChange"
+              data-index="{{index}}"
+              data-field="price"
+            />
+            <van-field
+              value="{{ item.stock }}"
+              label="库存"
+              type="digit"
+              placeholder="0"
+              bind:change="onSkuChange"
+              data-index="{{index}}"
+              data-field="stock"
+            />
+          </van-cell-group>
+        </view>
+      </block>
+    </view>
+    <van-button icon="plus" block type="default" custom-class="add-sku-btn" bind:click="addSku">添加规格</van-button>
+  </view>
+
+  <!-- 运费设置 -->
+  <view class="section-title">运费设置</view>
+  <view class="card form-card">
+    <van-radio-group value="{{ freightType }}" bind:change="onFreightChange">
+      <van-cell-group border="{{ false }}">
+        <van-cell title="包邮" clickable data-name="1" bind:click="onFreightClick">
+          <van-radio slot="right-icon" name="1" checked-color="#FFA500" />
+        </van-cell>
+        <van-cell title="按地区计算" clickable data-name="2" bind:click="onFreightClick">
+          <van-radio slot="right-icon" name="2" checked-color="#FFA500" />
+        </van-cell>
+      </van-cell-group>
+    </van-radio-group>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-action">
+    <van-button 
+      color="#FFA500" 
+      block 
+      round 
+      size="large" 
+      bind:click="submit"
+    >
+      立即发布
+    </van-button>
+  </view>
+
+  <!-- 分类弹窗 -->
+  <van-popup show="{{ showCategory }}" position="bottom" round>
+    <van-picker 
+      columns="{{ categoryColumns }}" 
+      show-toolbar 
+      title="选择分类"
+      bind:cancel="onCategoryCancel"
+      bind:confirm="onCategoryConfirm"
+    />
+  </van-popup>
+  
+  <van-toast id="van-toast" />
+</view>

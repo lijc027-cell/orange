@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 顶部：个人信息 + 购物车入口 -->
+  <view class="user-header">
+    <view class="user-info">
+      <van-image round width="60px" height="60px" src="https://img.yzcdn.cn/vant/cat.jpeg" />
+      <view class="nickname">微信用户</view>
+    </view>
+    <!-- 3.1 购物车模块 -->
+    <view class="cart-entry" bindtap="goToCart">
+      <van-icon name="shopping-cart-o" size="24px" color="#333" />
+      <view class="cart-text">购物车</view>
+    </view>
+  </view>
+
+  <!-- 3.2 订单管理模块 -->
+  <view class="section-title">我的订单</view>
+  <view class="order-grid card">
+    <view class="order-item" bindtap="goToOrder" data-type="0">
+      <van-icon name="orders-o" size="28px" color="#FFA500" />
+      <text>全部订单</text>
+    </view>
+    <view class="order-item" bindtap="goToOrder" data-type="2">
+      <van-icon name="logistics" size="28px" color="#FFA500" />
+      <text>待发货</text>
+    </view>
+    <view class="order-item" bindtap="goToOrder" data-type="3">
+      <van-icon name="passed" size="28px" color="#FFA500" />
+      <text>已发货</text>
+    </view>
+    <view class="order-item" bindtap="goToOrder" data-type="4">
+      <van-icon name="after-sale" size="28px" color="#FFA500" />
+      <text>退货订单</text>
+    </view>
+  </view>
+
+  <!-- 3.3 地址管理模块 -->
+  <view class="section-title">我的地址</view>
+  <view class="address-list">
+    <block wx:for="{{ addressList }}" wx:key="id">
+      <van-cell 
+        title="{{ item.name }} {{ item.tel }}" 
+        label="{{ item.address }}" 
+        border="{{ false }}"
+        custom-class="address-item"
+      />
+    </block>
+  </view>
+  <view class="add-address-btn" bindtap="goToAddressEdit">
+    <van-button icon="plus" block type="default">新增地址</van-button>
+  </view>
+
+  <!-- 4. 身份切换入口 -->
+  <view class="seller-entry" bindtap="goToSeller">
+    <van-cell title="我是果农" is-link size="large" icon="shop-o" border="{{ false }}" custom-class="seller-cell" />
+  </view>
+</view>

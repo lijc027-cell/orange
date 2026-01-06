@@ -1,0 +1,65 @@
+<!--pages/seller/dashboard/dashboard.wxml-->
+<view class="container" wx:if="{{ isAuth }}">
+  <!-- 头部资产 -->
+  <view class="dashboard-header">
+    <view class="income-title">今日收入 (元)</view>
+    <view class="income-amount">1,280.00</view>
+    
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-num">12</view>
+        <view class="stat-label">今日订单</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">5</view>
+        <view class="stat-label">待发货</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">128</view>
+        <view class="stat-label">累计访客</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心功能区 (极速发布) -->
+  <view class="core-action card" bindtap="goToPublish">
+    <view class="action-icon-wrap">
+      <van-icon name="photograph" size="32px" color="#fff" />
+    </view>
+    <view class="action-text">
+      <view class="action-title">极速发布商品</view>
+      <view class="action-desc">拍张照，填个价，立马开卖</view>
+    </view>
+    <van-icon name="arrow" color="#ccc" />
+  </view>
+
+  <!-- 常用功能菜单 -->
+  <view class="menu-grid card">
+    <van-grid column-num="3" border="{{ false }}">
+      <van-grid-item icon="orders-o" text="订单管理" link-type="navigateTo" url="/pages/seller/orders/orders" />
+      <van-grid-item icon="edit" text="内容编辑" link-type="navigateTo" url="/pages/seller/product-edit/content/content" />
+      <van-grid-item icon="balance-o" text="资产提现" />
+      <van-grid-item icon="chart-trending-o" text="数据报表" />
+      <van-grid-item icon="shop-o" text="店铺设置" />
+      <van-grid-item icon="service-o" text="联系客服" />
+    </van-grid>
+  </view>
+</view>
+
+<!-- 身份验证弹窗 -->
+<van-dialog
+  use-slot
+  title="果农身份验证"
+  show="{{ showAuth }}"
+  confirm-button-text="立即验证"
+  cancel-button-text="暂不"
+  show-cancel-button
+  bind:confirm="onAuthConfirm"
+  bind:cancel="onAuthCancel"
+>
+  <view style="padding: 24px; text-align: center; color: #666; font-size: 14px;">
+    首次进入需验证您的果农身份，验证通过后即可使用卖家功能。
+  </view>
+</van-dialog>
+
+<van-toast id="van-toast" />

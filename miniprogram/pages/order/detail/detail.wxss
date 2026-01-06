@@ -1,0 +1,117 @@
+/* pages/order/detail/detail.wxss */
+page {
+  padding-bottom: 120rpx;
+}
+
+.status-header {
+  background: linear-gradient(to right, #FFB74D, #FFA500);
+  padding: 40rpx 32rpx;
+  color: #fff;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.count-down {
+  color: #fff;
+  font-size: 24rpx;
+}
+
+/* 覆盖 Vant 倒计时默认样式 */
+.van-count-down {
+  color: #fff !important;
+}
+
+.status-desc {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.logistics-card, .address-card, .goods-card, .info-card {
+  margin: 24rpx;
+  padding: 24rpx;
+}
+
+/* 物流 */
+.logistics-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  margin-bottom: 24rpx;
+}
+.company { font-weight: bold; }
+.no { color: var(--text-content); font-size: 26rpx; flex: 1; }
+.copy-btn { font-size: 24rpx; color: var(--text-light); border: 1rpx solid #eee; padding: 4rpx 12rpx; border-radius: 20rpx; }
+
+/* 地址 */
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+  font-weight: bold;
+}
+.address-detail {
+  padding-left: 56rpx;
+  font-size: 26rpx;
+  color: var(--text-content);
+  line-height: 1.4;
+}
+
+/* 价格行 */
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: var(--text-content);
+  margin-top: 16rpx;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f5f5f5;
+  font-weight: bold;
+}
+
+.real-price {
+  color: #FFA500;
+  font-size: 36rpx;
+}
+
+/* 信息行 */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  margin-bottom: 16rpx;
+}
+.label { color: var(--text-light); }
+.value { color: var(--text-content); }
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: flex-end;
+  gap: 24rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+}

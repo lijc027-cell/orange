@@ -1,0 +1,123 @@
+<!--pages/address/edit/edit.wxml-->
+<view class="container">
+  <view class="form-card card">
+    <van-cell-group border="{{ false }}">
+      <van-field
+        value="{{ smartAddress }}"
+        type="textarea"
+        autosize
+        placeholder="粘贴地址信息，自动识别姓名、电话和地址"
+        border="{{ false }}"
+        use-button-slot
+        bind:change="onSmartChange"
+      >
+        <van-button slot="button" size="small" type="primary" bind:click="parseAddress">识别</van-button>
+      </van-field>
+    </van-cell-group>
+  </view>
+
+  <view class="form-card card">
+    <van-cell-group border="{{ false }}">
+      <van-field
+        value="{{ name }}"
+        label="姓名"
+        placeholder="收货人姓名"
+        bind:change="onFieldChange"
+        data-field="name"
+      />
+      <van-field
+        value="{{ tel }}"
+        label="电话"
+        placeholder="收货人手机号"
+        type="number"
+        maxlength="11"
+        bind:change="onFieldChange"
+        data-field="tel"
+      />
+      <van-cell 
+        title="地区" 
+        value="{{ region ? region : '选择省 / 市 / 区' }}" 
+        is-link 
+        bind:click="showAreaPopup"
+      />
+      <van-field
+        value="{{ addressDetail }}"
+        label="详细地址"
+        placeholder="街道门牌、楼层房间号等信息"
+        type="textarea"
+        autosize
+        bind:change="onFieldChange"
+        data-field="addressDetail"
+      />
+      
+      <!-- 标签选择 -->
+      <van-cell title="标签">
+        <view class="tags-container">
+          <van-tag 
+            plain="{{ tag !== '家' }}" 
+            type="{{ tag === '家' ? 'primary' : 'default' }}" 
+            size="medium" 
+            bindtap="selectTag" 
+            data-tag="家"
+            custom-class="tag-item"
+          >家</van-tag>
+          <van-tag 
+            plain="{{ tag !== '公司' }}" 
+            type="{{ tag === '公司' ? 'primary' : 'default' }}" 
+            size="medium" 
+            bindtap="selectTag" 
+            data-tag="公司"
+            custom-class="tag-item"
+          >公司</van-tag>
+          <van-tag 
+            plain="{{ tag !== '学校' }}" 
+            type="{{ tag === '学校' ? 'primary' : 'default' }}" 
+            size="medium" 
+            bindtap="selectTag" 
+            data-tag="学校"
+            custom-class="tag-item"
+          >学校</van-tag>
+        </view>
+      </van-cell>
+
+      <van-cell title="设为默认地址">
+        <van-switch checked="{{ isDefault }}" bind:change="onSwitchChange" size="24px" active-color="#FFA500" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-action">
+    <van-button 
+      color="#FFA500" 
+      block 
+      round 
+      size="large" 
+      bind:click="onSave"
+    >
+      保存
+    </van-button>
+    <view style="height: 24rpx;"></view>
+    <van-button 
+      wx:if="{{ isEdit }}"
+      type="default" 
+      block 
+      round 
+      size="large" 
+      bind:click="onDelete"
+    >
+      删除
+    </van-button>
+  </view>
+
+  <!-- 地区选择弹窗 -->
+  <van-popup show="{{ showArea }}" position="bottom" round>
+    <van-area 
+      area-list="{{ areaList }}" 
+      bind:confirm="onAreaConfirm" 
+      bind:cancel="onAreaCancel" 
+    />
+  </van-popup>
+  
+  <van-toast id="van-toast" />
+</view>

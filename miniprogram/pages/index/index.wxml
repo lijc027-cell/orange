@@ -1,0 +1,64 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 用户中心悬浮入口 -->
+  <view class="user-entry" bindtap="goToUser">
+    <van-image round width="32px" height="32px" src="https://img.yzcdn.cn/vant/cat.jpeg" />
+  </view>
+
+  <!-- 沉浸式 Hero 区域 -->
+  <view class="hero-section">
+    <van-image 
+      width="100%" 
+      height="100%" 
+      fit="cover" 
+      src="https://img.yzcdn.cn/vant/cat.jpeg" 
+    />
+    <view class="hero-overlay">
+      <view class="hero-title">枝头熟，今日摘</view>
+      <view class="hero-subtitle">自家种植 · 产地直发 · 鲜嫩多汁</view>
+    </view>
+  </view>
+
+  <!-- 核心商品卡片 (悬浮) -->
+  <view class="product-card card">
+    <view class="product-header">
+      <text class="product-title">烟台红富士苹果</text>
+      <van-tag type="success" plain>产地认证</van-tag>
+    </view>
+    <view class="product-meta">
+      <view class="price-container">
+        <text class="price-symbol">¥</text>
+        <text class="price-text">58.00</text>
+        <text class="unit-text">/ 箱 (10斤)</text>
+      </view>
+      <text class="sales-text">已售 1000+</text>
+    </view>
+    <view class="product-tags">
+      <view class="tag-item"><van-icon name="success" color="#4CAF50" /> 坏果包赔</view>
+      <view class="tag-item"><van-icon name="success" color="#4CAF50" /> 现摘现发</view>
+      <view class="tag-item"><van-icon name="success" color="#4CAF50" /> 顺丰包邮</view>
+    </view>
+  </view>
+
+  <!-- 瀑布流/果园展示 -->
+  <view class="section-title">果园实拍</view>
+  <view class="masonry-grid">
+    <view class="grid-item" wx:for="{{ [1, 2, 3, 4] }}" wx:key="index">
+      <van-image 
+        width="100%" 
+        height="300rpx" 
+        fit="cover" 
+        radius="12rpx"
+        src="https://img.yzcdn.cn/vant/apple-{{index + 1}}.jpg" 
+      />
+      <view class="grid-desc">果园清晨采摘实况 {{index + 1}}</view>
+    </view>
+  </view>
+
+  <!-- 底部悬浮按钮 -->
+  <view class="bottom-action">
+    <van-button type="primary" color="#FFA500" block round size="large" bind:click="goToDetail">
+      立即尝鲜
+    </van-button>
+  </view>
+</view>

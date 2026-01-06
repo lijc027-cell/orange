@@ -1,0 +1,55 @@
+<!--pages/order/list/list.wxml-->
+<view class="container">
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" sticky color="#FFA500">
+    <van-tab title="全部" name="0"></van-tab>
+    <van-tab title="待付款" name="1"></van-tab>
+    <van-tab title="待发货" name="2"></van-tab>
+    <van-tab title="待收货" name="3"></van-tab>
+  </van-tabs>
+
+  <view class="order-list" wx:if="{{ orderList.length > 0 }}">
+    <block wx:for="{{ orderList }}" wx:key="id">
+      <view class="order-item card" bindtap="goToDetail" data-id="{{ item.id }}">
+        <view class="order-header">
+          <text class="order-no">订单号：{{ item.orderNo }}</text>
+          <text class="order-status" style="color: {{ item.statusColor }}">{{ item.statusText }}</text>
+        </view>
+        
+        <van-card
+          num="{{ item.quantity }}"
+          price="{{ item.price }}"
+          title="{{ item.title }}"
+          thumb="{{ item.image }}"
+          desc="{{ item.skuName }}"
+        />
+        
+        <view class="order-footer">
+          <view class="total-price">
+            共{{ item.quantity }}件商品 合计: <text class="price">¥{{ item.totalAmount }}</text>
+          </view>
+          <view class="action-btn">
+            <van-button 
+              wx:if="{{ item.status === 1 }}" 
+              round 
+              size="small" 
+              color="#FFA500" 
+              catchtap="onPay"
+              data-id="{{ item.id }}"
+            >去支付</van-button>
+            <van-button 
+              wx:if="{{ item.status === 3 }}" 
+              round 
+              size="small" 
+              plain 
+              type="primary" 
+              catchtap="onConfirm"
+              data-id="{{ item.id }}"
+            >确认收货</van-button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <van-empty wx:else description="暂无相关订单" />
+</view>

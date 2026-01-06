@@ -1,0 +1,72 @@
+/* pages/address/list/list.wxss */
+page {
+  padding-bottom: 180rpx;
+}
+
+.address-list {
+  padding: 32rpx;
+}
+
+.address-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  background: #fff;
+}
+
+.address-info {
+  flex: 1;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-main);
+}
+
+.phone {
+  font-size: 28rpx;
+  color: var(--text-content);
+}
+
+.address-detail {
+  font-size: 26rpx;
+  color: var(--text-content);
+  line-height: 1.4;
+}
+
+.edit-icon {
+  font-size: 40rpx;
+  color: var(--text-light);
+  padding: 20rpx;
+}
+
+.delete-btn {
+  background-color: #ee0a24;
+  color: #fff;
+  width: 130rpx;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28rpx;
+}
+
+.bottom-action {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  z-index: 100;
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.05);
+}

@@ -1,0 +1,87 @@
+/* pages/user/user.wxss */
+page {
+  background: #F5F5F7;
+  padding-bottom: 60rpx;
+}
+
+.user-header {
+  background: #fff;
+  padding: 48rpx 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.cart-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #FFF5E6;
+  border-radius: 16rpx;
+}
+
+.cart-text {
+  font-size: 24rpx;
+  color: #333;
+  margin-top: 8rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin: 24rpx 32rpx;
+  color: var(--text-main);
+}
+
+.order-grid {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  padding: 32rpx;
+  margin: 0 32rpx 24rpx;
+  border-radius: 16rpx;
+}
+
+.order-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 26rpx;
+  color: var(--text-content);
+}
+
+.address-list {
+  margin: 0 32rpx 24rpx;
+}
+
+.address-item {
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+}
+
+.add-address-btn {
+  margin: 0 32rpx 48rpx;
+}
+
+.seller-entry {
+  margin: 0 32rpx;
+}
+
+.seller-cell {
+  border-radius: 16rpx;
+  background: #E8F5E9 !important; /* 绿色系区分果农身份 */
+}

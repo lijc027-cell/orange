@@ -1,0 +1,91 @@
+<!--pages/order/detail/detail.wxml-->
+<view class="container">
+  <!-- 状态栏 -->
+  <view class="status-header">
+    <view class="status-row">
+      <view class="status-text">{{ order.statusText }}</view>
+      <!-- 倒计时 (待付款) -->
+      <van-count-down 
+        wx:if="{{ order.status === 1 }}" 
+        time="{{ order.remainingTime }}" 
+        format="mm:ss 后自动取消"
+        class="count-down"
+      />
+    </view>
+    <view class="status-desc">{{ order.statusDesc }}</view>
+  </view>
+
+  <!-- 物流信息 (仅发货后显示) -->
+  <view class="logistics-card card" wx:if="{{ order.status >= 2 }}">
+    <view class="logistics-header">
+      <van-icon name="logistics" size="20px" color="#FFA500" />
+      <text class="company">{{ order.expressCompany }}</text>
+      <text class="no">{{ order.trackingNumber }}</text>
+      <view class="copy-btn" bindtap="copyNo">复制</view>
+    </view>
+    <van-steps
+      steps="{{ steps }}"
+      active="{{ 0 }}"
+      direction="vertical"
+      active-color="#FFA500"
+    />
+  </view>
+
+  <!-- 地址信息 -->
+  <view class="address-card card">
+    <view class="user-row">
+      <van-icon name="location-o" size="20px" />
+      <text class="name">{{ order.address.name }}</text>
+      <text class="phone">{{ order.address.tel }}</text>
+    </view>
+    <view class="address-detail">{{ order.address.fullAddress }}</view>
+  </view>
+
+  <!-- 商品清单 -->
+  <view class="goods-card card">
+    <van-card
+      num="{{ order.quantity }}"
+      price="{{ order.price }}"
+      title="{{ order.title }}"
+      thumb="{{ order.image }}"
+      desc="{{ order.skuName }}"
+    />
+    <view class="price-row">
+      <text>商品总价</text>
+      <text>¥{{ order.totalAmount }}</text>
+    </view>
+    <view class="price-row">
+      <text>运费</text>
+      <text>¥0.00</text>
+    </view>
+    <view class="total-row">
+      <text>实付款</text>
+      <text class="real-price">¥{{ order.totalAmount }}</text>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="info-card card">
+    <view class="info-row">
+      <text class="label">订单编号</text>
+      <text class="value">{{ order.orderNo }}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">创建时间</text>
+      <text class="value">{{ order.createTime }}</text>
+    </view>
+    <view class="info-row" wx:if="{{ order.payTime }}">
+      <text class="label">付款时间</text>
+      <text class="value">{{ order.payTime }}</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <van-button wx:if="{{ order.status === 1 }}" round size="small" type="default">取消订单</van-button>
+    <van-button wx:if="{{ order.status === 1 }}" round size="small" color="#FFA500">立即支付</van-button>
+    <van-button wx:if="{{ order.status === 2 }}" round size="small" type="default">提醒发货</van-button>
+    <van-button wx:if="{{ order.status === 3 }}" round size="small" type="default">查看物流</van-button>
+    <van-button wx:if="{{ order.status === 3 }}" round size="small" plain type="primary">确认收货</van-button>
+  </view>
+</view>

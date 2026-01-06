@@ -1,0 +1,86 @@
+:root {
+  --primary-color: #FFA500;
+  --text-main: #333333;
+  --text-content: #666666;
+  --text-light: #999999;
+  --bg-color: #F5F5F7;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+  background-color: var(--bg-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+.preview-container {
+  max-width: 414px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  position: relative;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* 胶囊导航样式 */
+.nav-bar {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #f5f5f5;
+  overflow-x: auto;
+}
+
+.nav-item {
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: #F5F5F5;
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.nav-item.active {
+  background: var(--primary-color);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 通用组件样式 */
+.van-button {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.van-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  margin-bottom: 16px;
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>果农直通车 - 首页</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    /* index.wxss */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+    .hero-section img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      bottom: 30px;
+      left: 16px;
+      color: #FFFFFF;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      z-index: 1;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    
+    .product-card {
+      margin: -20px 16px 16px;
+      position: relative;
+      z-index: 2;
+      padding: 16px;
+    }
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .product-title {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .price-text { font-size: 24px; }
+    .unit-text { font-size: 12px; color: var(--text-light); }
+    .sales-text { font-size: 12px; color: var(--text-light); }
+    
+    .product-tags {
+      display: flex;
+      gap: 12px;
+      border-top: 1px solid #F0F0F0;
+      padding-top: 12px;
+    }
+    .tag-item {
+      font-size: 12px;
+      color: var(--text-content);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 16px;
+      color: var(--text-main);
+    }
+    
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 0 16px 80px; /* 底部留白 */
+    }
+    .grid-item {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .grid-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .grid-desc {
+      font-size: 12px;
+      color: var(--text-content);
+      padding: 8px;
+    }
+    
+    .bottom-action {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 414px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+    }
+
+    .user-entry {
+      position: absolute;
+      top: 60px; /* 导航栏下方 */
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      z-index: 99;
+      padding: 2px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .user-entry img { width: 100%; height: 100%; border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <div class="nav-bar">
+      <a href="index.html" class="nav-item active">首页</a>
+      <a href="cart.html" class="nav-item">购物车</a>
+      <a href="user.html" class="nav-item">个人中心</a>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <img src="https://img.yzcdn.cn/vant/cat.jpeg" alt="Hero Image">
+      <div class="hero-overlay">
+        <div class="hero-title">枝头熟，今日摘</div>
+        <div class="hero-subtitle">自家种植 · 产地直发 · 鲜嫩多汁</div>
+      </div>
+    </div>
+
+    <!-- 悬浮头像 -->
+    <div class="user-entry" onclick="window.location.href='user.html'">
+      <img src="https://img.yzcdn.cn/vant/cat.jpeg">
+    </div>
+
+    <!-- Product Card -->
+    <div class="product-card card">
+      <div class="product-header">
+        <span class="product-title">烟台红富士苹果</span>
+        <span class="van-tag">产地认证</span>
+      </div>
+      <div class="product-meta">
+        <div class="price-container">
+          <span class="price-symbol">¥</span>
+          <span class="price-text">58.00</span>
+          <span class="unit-text">/ 箱 (10斤)</span>
+        </div>
+        <span class="sales-text">已售 1000+</span>
+      </div>
+      <div class="product-tags">
+        <div class="tag-item">✓ 坏果包赔</div>
+        <div class="tag-item">✓ 现摘现发</div>
+        <div class="tag-item">✓ 顺丰包邮</div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="section-title">果园实拍</div>
+    <div class="masonry-grid">
+      <div class="grid-item">
+        <img src="https://img.yzcdn.cn/vant/apple-1.jpg">
+        <div class="grid-desc">果园清晨采摘实况 1</div>
+      </div>
+      <div class="grid-item">
+        <img src="https://img.yzcdn.cn/vant/apple-2.jpg">
+        <div class="grid-desc">果园清晨采摘实况 2</div>
+      </div>
+      <div class="grid-item">
+        <img src="https://img.yzcdn.cn/vant/apple-3.jpg">
+        <div class="grid-desc">果园清晨采摘实况 3</div>
+      </div>
+      <div class="grid-item">
+        <img src="https://img.yzcdn.cn/vant/apple-4.jpg">
+        <div class="grid-desc">果园清晨采摘实况 4</div>
+      </div>
+    </div>
+
+    <div class="bottom-action">
+      <button class="van-button" onclick="window.location.href='detail.html'">立即尝鲜</button>
+    </div>
+  </div>
+</body>
+</html>
